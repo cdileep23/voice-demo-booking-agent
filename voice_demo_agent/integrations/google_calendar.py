@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import os
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Sequence
@@ -84,6 +85,7 @@ class GoogleCalendarClient:
             else os.environ.get("GOOGLE_REFRESH_TOKEN", "").strip()
         )
         self.timeout_seconds = timeout_seconds
+        self._token_expires_at: float = 0.0
 
     @property
     def _has_oauth_refresh(self) -> bool:
@@ -94,7 +96,11 @@ class GoogleCalendarClient:
         return bool(self.calendar_id and (self.access_token or self._has_oauth_refresh))
 
     def _get_bearer_token(self) -> str:
-        if self.access_token:
+        # Use a static access token directly when no refresh flow is configured,
+        # or reuse a refreshed token while it still has >60s of lifetime left.
+        if self.access_token and (
+            not self._has_oauth_refresh or time.monotonic() < self._token_expires_at - 60.0
+        ):
             return self.access_token
         if not self._has_oauth_refresh:
             return ""
@@ -109,9 +115,12 @@ class GoogleCalendarClient:
             timeout=self.timeout_seconds,
         )
         response.raise_for_status()
-        token = str(response.json().get("access_token") or "")
+        body = response.json()
+        token = str(body.get("access_token") or "")
+        expires_in = float(body.get("expires_in") or 3600)
         if token:
             self.access_token = token
+            self._token_expires_at = time.monotonic() + expires_in
         return token
 
     def filter_busy_slots(self, slots: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
