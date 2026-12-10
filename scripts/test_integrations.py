@@ -102,13 +102,14 @@ def main() -> int:
         free = cal.filter_busy_slots([probe_slot])
         print(f"FreeBusy check succeeded (probe slot free: {bool(free)})")
         if args.create_test_event:
+            test_attendee = os.environ.get("DEMO_HOST_EMAIL", "").strip()
             evt = cal.create_demo_event(
                 summary="Future AGI Voice Agent — Test Demo Event",
                 description="Created by scripts/test_integrations.py to verify Google Calendar sync.",
                 start_iso=probe_slot["start_iso"],
                 end_iso=probe_slot["end_iso"],
                 timezone="UTC",
-                attendee_email="test-caller@example.com",
+                attendee_email=test_attendee,
                 host_email="",
             )
             print(json.dumps(evt.__dict__, indent=2))

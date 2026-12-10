@@ -189,7 +189,9 @@ class GoogleCalendarClient:
             return CalendarSyncResult(synced=False)
 
         url = f"{self.api_base}/calendars/{self.calendar_id}/events"
-        attendees = [{"email": attendee_email}]
+        attendees = []
+        if attendee_email:
+            attendees.append({"email": attendee_email})
         if host_email and host_email.lower() != attendee_email.lower():
             attendees.append({"email": host_email})
 
@@ -198,8 +200,9 @@ class GoogleCalendarClient:
             "description": description,
             "start": {"dateTime": start_iso, "timeZone": timezone},
             "end": {"dateTime": end_iso, "timeZone": timezone},
-            "attendees": attendees,
         }
+        if attendees:
+            payload["attendees"] = attendees
         try:
             token = self._get_bearer_token()
             if not token:

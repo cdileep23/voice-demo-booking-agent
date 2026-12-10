@@ -219,7 +219,6 @@ async def entrypoint(ctx: JobContext) -> None:
         llm=anthropic.LLM(
             model=anthropic_model,
             api_key=os.environ.get("ANTHROPIC_API_KEY"),
-            temperature=0.3,
         ),
         tts=tts_model,
         vad=vad,
