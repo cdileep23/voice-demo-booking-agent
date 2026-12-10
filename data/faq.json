@@ -1,0 +1,79 @@
+[
+  {
+    "faq_id": "faq-voice-tracing",
+    "category": "observability",
+    "question": "How does Future AGI trace voice agents and turn latency?",
+    "answer": "Future AGI uses OpenTelemetry-native SDKs including traceai-livekit and traceai-pipecat to capture every speech-to-text, LLM, text-to-speech, and tool-call span along with per-turn latency, TTFT, TTFB, token usage, cost, and optional audio recordings.",
+    "keywords": "voice tracing latency turn ttft ttfb livekit pipecat opentelemetry otel spans"
+  },
+  {
+    "faq_id": "faq-voice-simulation",
+    "category": "simulation",
+    "question": "How does Future AGI voice simulation work?",
+    "answer": "Future AGI connects to your agent repository or LiveKit, Vapi, or Retell endpoint, builds an isolated test world around its tools, and runs simulated callers with diverse personas, accents, speech styles, and mid-sentence interruptions before you ship.",
+    "keywords": "simulation personas accents interruptions livekit vapi retell test world rl environment"
+  },
+  {
+    "faq_id": "faq-audio-evals",
+    "category": "evaluation",
+    "question": "What evaluations can Future AGI run on voice calls?",
+    "answer": "Future AGI supports 130+ built-in and custom evaluations across transcripts, tool trajectories, and raw audio, including task completion, tool argument correctness, hallucination, tone, barge-in latency, and code-settled checks against the simulated world state.",
+    "keywords": "evals evaluation audio grading judge jev turing task success tool correctness"
+  },
+  {
+    "faq_id": "faq-epoch-rl",
+    "category": "improvement",
+    "question": "Can Future AGI automatically improve my agent or connect to RL trainers?",
+    "answer": "Yes. Epoch searches for prompt, tool, or config improvements from failing simulation runs and verifies them on held-out scenarios. Locked environments also expose an Open Reward Standard RL front door for external trainers.",
+    "keywords": "epoch optimization rl reinforcement learning open reward standard trainer self-improving"
+  },
+  {
+    "faq_id": "faq-frameworks",
+    "category": "integrations",
+    "question": "Which voice and agent frameworks are supported?",
+    "answer": "For voice, Future AGI supports LiveKit Agents, Pipecat, Vapi, and Retell AI. For broader agents, it integrates with LangGraph, LangChain, OpenAI Agents SDK, Claude Agent SDK, Google ADK, PydanticAI, CrewAI, LlamaIndex, and any OpenTelemetry or OpenAI-compatible client.",
+    "keywords": "frameworks integrations livekit pipecat vapi retell langgraph openai adk"
+  },
+  {
+    "faq_id": "faq-self-hosting",
+    "category": "deployment",
+    "question": "Can we self-host Future AGI in our own VPC or Kubernetes cluster?",
+    "answer": "Yes. Future AGI is open source under Apache 2.0 for core features and can be self-hosted via Docker Compose (Standalone or Distributed) or Helm on Kubernetes 1.27+. Enterprise features like Epoch, Error Feed, Insights, and Turing/Protect models unlock with an Enterprise license.",
+    "keywords": "self-host vpc on-prem docker kubernetes helm open source apache enterprise"
+  },
+  {
+    "faq_id": "faq-security-compliance",
+    "category": "security",
+    "question": "How does Future AGI handle PII, recording consent, and enterprise security?",
+    "answer": "TraceAI supports PII scrubbing and LIVEKIT_TELEMETRY_ALLOW_PII=false to avoid exporting sensitive transcripts. Agent Command Center provides real-time PII, prompt injection, and secret guardrails. Self-hosted installs keep all traces, prompts, and audio inside your own infrastructure.",
+    "keywords": "security compliance pii privacy soc2 hipaa guardrails scrubbing data residency"
+  },
+  {
+    "faq_id": "faq-gateway",
+    "category": "gateway",
+    "question": "What is Agent Command Center?",
+    "answer": "Agent Command Center is Future AGI's Go-based OpenAI-compatible model gateway with routing, automatic fallbacks, semantic caching, spend budgets, rate limits, guardrails, and shadow experiments across OpenAI, Anthropic, Gemini, Bedrock, Azure, and self-hosted vLLM.",
+    "keywords": "gateway agent command center routing fallback caching guardrails rate limit budgets"
+  },
+  {
+    "faq_id": "faq-pricing",
+    "category": "pricing",
+    "question": "How is Future AGI priced?",
+    "answer": "Future AGI offers a free Cloud starter tier for getting started with tracing and evals, usage-based Team plans for production observability and simulation, and custom Enterprise plans for high-volume voice simulation, Epoch optimization, and self-hosted Enterprise licenses. Exact enterprise quotes are covered during the live demo.",
+    "keywords": "pricing cost free tier enterprise quote plans billing"
+  },
+  {
+    "faq_id": "faq-demo-format",
+    "category": "demo",
+    "question": "What happens during a Future AGI live demo?",
+    "answer": "A solutions engineer runs a 30-minute walkthrough tailored to your stack—covering live voice tracing with per-turn latency breakdowns, multi-persona simulation runs, audio and state-based evaluations, and how Epoch improves failing scenarios.",
+    "keywords": "demo walkthrough agenda duration 30 minutes solutions engineer live"
+  },
+  {
+    "faq_id": "faq-languages-scope",
+    "category": "capabilities",
+    "question": "Does this demo-booking line support multiple languages or outbound calling campaigns?",
+    "answer": "This inbound demo-booking assistant currently operates in English for inbound web and voice calls. Multi-language support and large-scale outbound telephony campaigns are outside the scope of this assistant, though the solutions team can discuss multilingual simulation capabilities during a demo.",
+    "keywords": "languages multilingual spanish french outbound calling phone numbers scale"
+  }
+]
